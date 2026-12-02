@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:Class="Views.TasksPage"
+             x:DataType="vm:TasksViewModel"
+             FlowDirection="RightToLeft"
+             Title="{Binding Title}">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Button Text="חזרה לדף הבית"
+                Command="{Binding GoHomeCommand}"
+                BackgroundColor="Gray"
+                TextColor="White" />
+
+        <Label Text="משימות אסינכרוניות"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding CompletedTasksCount, StringFormat='משימות שהסתיימו בהצלחה: {0}'}"
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    Text="Start Task"
+                    Command="{Binding StartTaskCommand}"
+                    BackgroundColor="Green"
+                    TextColor="White" />
+
+            <Button Grid.Column="1"
+                    Text="Cancel All"
+                    Command="{Binding CancelAllCommand}"
+                    BackgroundColor="#D9534F"
+                    TextColor="White" />
+        </Grid>
+
+        <Button Text="Clear All"
+                Command="{Binding ClearAllCommand}"
+                BackgroundColor="Gray"
+                TextColor="White" />
+
+        <CollectionView ItemsSource="{Binding Tasks}"
+                        SelectionMode="None"
+                        VerticalOptions="FillAndExpand">
+            <CollectionView.EmptyView>
+                <Label Text="עדיין לא הופעלו משימות"
+                       HorizontalOptions="Center"
+                       Margin="0,20" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:TaskItemViewModel">
+                    <Frame Padding="12"
+                           Margin="0,5"
+                           BorderColor="LightGray"
+                           CornerRadius="8">
+                        <Grid ColumnDefinitions="*,Auto"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="10"
+                              RowSpacing="8">
+
+                            <Label Grid.Row="0"
+                                   Grid.Column="0"
+                                   Text="{Binding StatusText}"
+                                   VerticalOptions="Center" />
+
+                            <ProgressBar Grid.Row="1"
+                                         Grid.Column="0"
+                                         Progress="{Binding Progress}"
+                                         ProgressColor="Green"
+                                         VerticalOptions="Center" />
+
+                            <Button Grid.Row="0"
+                                    Grid.Column="1"
+                                    Grid.RowSpan="2"
+                                    Text="Cancel"
+                                    Command="{Binding CancelCommand}"
+                                    IsEnabled="{Binding IsCancelEnabled}"
+                                    VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </VerticalStackLayout>
+</ContentPage>

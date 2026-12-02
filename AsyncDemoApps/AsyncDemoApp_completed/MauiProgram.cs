@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
+using ViewModels;
+using Views;
 
 namespace AsyncDemoApp
 {
@@ -7,6 +9,9 @@ namespace AsyncDemoApp
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+            builder.Services.AddTransient<TasksViewModel>();
+            builder.Services.AddTransient<TasksPage>();
+
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
